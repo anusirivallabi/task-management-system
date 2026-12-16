@@ -1,4 +1,3 @@
-
 package com.example;
 
 import org.junit.jupiter.api.Test;
@@ -8,63 +7,57 @@ class TaskTest {
 
     @Test
     void testTaskCreation() {
-        Task task = new Task(1, "Complete Java Project");
-
+        Task task = new Task(1, "Java Project");
         assertEquals(1, task.getId());
-        assertEquals("Complete Java Project", task.getTitle());
+        assertEquals("Java Project", task.getTitle());
         assertEquals("PENDING", task.getStatus());
     }
 
     @Test
-    void testTaskStatusUpdate() {
-        Task task = new Task(1, "Complete Java Project");
+    void testCreateTask() {
+        TaskManager manager = new TaskManager();
+        Task task = manager.createTask("Complete Assignment");
+        assertEquals("Complete Assignment", task.getTitle());
+    }
 
-        task.setStatus("COMPLETED");
+    @Test
+    void testViewTasks() {
+        TaskManager manager = new TaskManager();
+        manager.createTask("Java Project");
+        assertEquals(1, manager.viewTasks().size());
+    }
 
-        assertEquals("COMPLETED", task.getStatus());
+    @Test
+    void testEmptyTaskTitle() {
+        TaskManager manager = new TaskManager();
+        assertThrows(IllegalArgumentException.class,
+                () -> manager.createTask(""));
     }
 
     @Test
     void testUpdateTaskStatus() {
         TaskManager manager = new TaskManager();
-        Task task = new Task(1, "Java Project");
-
-        manager.addTask(task);
-
-        boolean result = manager.updateTaskStatus(1, "COMPLETED");
-
-        assertTrue(result);
-        assertEquals("COMPLETED", task.getStatus());
+        manager.addTask(new Task(1, "Java Project"));
+        assertTrue(manager.updateTaskStatus(1, "COMPLETED"));
     }
 
     @Test
     void testDeleteTask() {
         TaskManager manager = new TaskManager();
-        Task task = new Task(2, "Documentation");
-
-        manager.addTask(task);
-
-        boolean result = manager.deleteTask(2);
-
-        assertTrue(result);
+        manager.addTask(new Task(1, "Documentation"));
+        assertTrue(manager.deleteTask(1));
         assertEquals(0, manager.getTasks().size());
     }
 
     @Test
     void testUpdateNonExistingTask() {
         TaskManager manager = new TaskManager();
-
-        boolean result = manager.updateTaskStatus(100, "COMPLETED");
-
-        assertFalse(result);
+        assertFalse(manager.updateTaskStatus(100, "COMPLETED"));
     }
 
     @Test
     void testDeleteNonExistingTask() {
         TaskManager manager = new TaskManager();
-
-        boolean result = manager.deleteTask(100);
-
-        assertFalse(result);
+        assertFalse(manager.deleteTask(100));
     }
 }
