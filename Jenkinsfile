@@ -27,6 +27,18 @@ pipeline {
             }
         }
     }
+    
+stage('Check Docker Access') {
+    steps {
+        bat '''
+            echo Checking Docker executable...
+            where docker
+            docker --version
+            docker info
+        '''
+    }
+}
+
 
     post {
         always {
